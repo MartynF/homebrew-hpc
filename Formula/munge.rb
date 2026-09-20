@@ -8,10 +8,7 @@ class Munge < Formula
   depends_on "openssl@3"
 
   def install
-    system "./configure", *std_configure_args,
-                           "--sysconfdir=/etc",
-                           "--localstatedir=/var",
-                           "--runstatedir=/var/run"
+    system "./configure", *std_configure_args
     system "make"
     system "make", "install"
     pkgshare.mkpath
