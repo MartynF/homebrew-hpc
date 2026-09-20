@@ -1,5 +1,5 @@
 #!/bin/bash
-# Removes the munge LaunchDaemon. Pass --purge to also remove the _munge
+# Removes the munge LaunchDaemon. --purge removes the _munge
 # account and all state directories (including the key).
 
 set -euo pipefail
@@ -28,8 +28,8 @@ else
 fi
 
 if [[ "$PURGE" -eq 0 ]]; then
-  echo "==> Done. Left ${USERNAME} account and state directories in place."
-  echo "    Re-run with --purge to remove those too."
+  echo "==> Done"
+  echo "    Re-run with --purge to remove state."
   exit 0
 fi
 
@@ -45,4 +45,4 @@ if dscl . -read "/Groups/${GROUPNAME}" >/dev/null 2>&1; then
   dscl . -delete "/Groups/${GROUPNAME}"
 fi
 
-echo "==> Done. Fully purged."
+echo "==> Done"
