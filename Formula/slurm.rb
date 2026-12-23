@@ -17,6 +17,7 @@ class Slurm < Formula
   depends_on "lz4"
   depends_on "martynf/hpc/munge"
   depends_on "openssl@3"
+  depends_on "pmix"
   depends_on "readline"
 
   def install
@@ -29,8 +30,9 @@ class Slurm < Formula
            "--with-hwloc=#{formula_opt_prefix("hwloc")}",
            "--with-json=#{formula_opt_prefix("json-c")}",
            "--with-yaml=#{formula_opt_prefix("libyaml")}",
-           "--with-lz4=#{formula_opt_prefix("lz4")}"
-    system "make"
+           "--with-lz4=#{formula_opt_prefix("lz4")}",
+           "--with-pmix=#{formula_opt_prefix("pmix")}"
+    system "make", "-j#{ENV.make_jobs}"
     system "make", "install"
   end
 
